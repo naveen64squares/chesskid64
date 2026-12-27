@@ -184,7 +184,7 @@
       ],
       durationMin: 120, // 8:00 PM – 10:00 PM IST
       level: "Foundation to Tournament Prep",
-      badge: "All 4 Countries",
+      badge: "All 5 Countries",
     },
   ];
 
@@ -210,6 +210,10 @@
       timeZoneName: "short",
     });
     const raw = (tzPartFmt.formatToParts(date).find((p) => p.type === "timeZoneName") || {}).value || "";
+    if (timeZone === "Europe/London") {
+      if (raw === "GMT+1") return "BST";
+      return "GMT";
+    }
     if (timeZone === "Europe/Stockholm") {
       if (raw === "GMT+1") return "CET";
       if (raw === "GMT+2") return "CEST";
@@ -297,6 +301,7 @@
       case "America/New_York": return "USA — East (EST/EDT)";
       case "America/Chicago": return "USA — Central (CST/CDT)";
       case "America/Los_Angeles": return "USA — West (PST/PDT)";
+      case "Europe/London": return "United Kingdom (GMT/BST)";
       case "Europe/Stockholm": return "Sweden (CET/CEST)";
       default: return "India (IST)";
     }

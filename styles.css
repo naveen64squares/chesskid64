@@ -1131,8 +1131,8 @@ h1, h2, h3, h4 {
 
 .region-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
   margin-bottom: 32px;
 }
 
@@ -1878,9 +1878,20 @@ body.modal-open .whatsapp-fab {
 @media (max-width: 1080px) {
   .programs-grid,
   .slots-grid,
-  .region-grid,
   .highlights-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .region-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .region-card:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .region-card:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .footer-grid {
@@ -1984,6 +1995,10 @@ body.modal-open .whatsapp-fab {
   .form-row-2,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .region-card:nth-child(n) {
+    grid-column: auto;
   }
 
   .format-toggle {
