@@ -681,6 +681,71 @@ h1, h2, h3, h4 {
   line-height: 1.48;
 }
 
+/* Why Choose chesskids64.com Grid */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  background: var(--white);
+  border: 1.5px solid var(--slate-200);
+  border-radius: 20px;
+  padding: 28px 26px;
+  box-shadow: 0 10px 30px -16px rgba(15, 23, 42, 0.11);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.16);
+}
+
+.why-icon-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.why-icon-wrap.tone-sky {
+  background: linear-gradient(145deg, #e0f2fe, #f0f9ff);
+}
+
+.why-icon-wrap.tone-emerald {
+  background: linear-gradient(145deg, #dcfce7, #f0fdf4);
+}
+
+.why-icon-wrap.tone-indigo {
+  background: linear-gradient(145deg, #e0e7ff, #eef2ff);
+}
+
+.why-icon-wrap.tone-amber {
+  background: linear-gradient(145deg, #fef3c7, #fffbeb);
+}
+
+.why-card-content h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 8px;
+}
+
+.why-card-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--slate-600);
+}
+
 /* Generic Section Styling */
 .section {
   padding: 88px 0;
@@ -2018,6 +2083,12 @@ body.modal-open .whatsapp-fab {
   }
 }
 
+@media (max-width: 860px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     padding-inline: 18px;
@@ -2062,10 +2133,27 @@ body.modal-open .whatsapp-fab {
   .slots-grid,
   .region-grid,
   .highlights-grid,
+  .why-grid,
   .method-steps,
   .form-row-2,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .why-card {
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .why-icon-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+  }
+
+  .why-icon-wrap svg {
+    width: 52px;
+    height: 52px;
   }
 
   .region-card:nth-child(n) {
