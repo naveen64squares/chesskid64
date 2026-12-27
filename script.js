@@ -12,7 +12,7 @@
   "use strict";
 
   const WHATSAPP_NUMBER = "916369703862";
-  const EMAIL_ADDRESS = "narendranvenugopal99@gmail.com";
+  const EMAIL_ADDRESS = "Chesskids64squares@gmail.com";
 
   // Update footer year safely
   const yearEl = document.getElementById("currentYear");
