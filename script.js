@@ -141,38 +141,48 @@
   /* -------------------------------------------------------------------
      4. Time Zone Slot Converter (Accurate DST via Intl.DateTimeFormat)
      ------------------------------------------------------------------- */
-  // Reference slots defined in UTC for reliable conversion across IST, EST/EDT, CST/CDT, PST/PDT, CET/CEST
-  // Day anchor: Monday (2026-12-28) & Saturday (2027-01-02)
-  const SAMPLE_SLOTS = [
+  // Weekly class schedules anchored in India Standard Time (IST, UTC+05:30).
+  // Each slot lists exact IST ISO timestamps per day so timezone conversion
+  // accurately shifts weekdays whenever a slot crosses midnight (including DST).
+  const SCHEDULE_SLOTS = [
     {
-      label: "Weekday Batch A",
-      utcIso: "2026-12-28T11:30:00Z", // 5:00 PM IST
-      durationMin: 60,
-      daysPattern: "Mon & Wed",
+      label: "India Batch",
+      istIsos: [
+        "2026-12-28T16:00:00+05:30", // Mon
+        "2026-12-30T16:00:00+05:30", // Wed
+        "2026-12-31T16:00:00+05:30", // Thu
+      ],
+      durationMin: 60, // 4:00 PM – 5:00 PM IST
       level: "Pawn Starters & Knight Explorers",
-      badge: "Popular in India & SE",
+      badge: "India",
     },
     {
-      label: "Weekday Batch B",
-      utcIso: "2026-12-28T14:30:00Z", // 8:00 PM IST | 9:30 AM EST | 3:30 PM CET
-      durationMin: 60,
-      daysPattern: "Tue & Thu",
+      label: "Global Overlap Batch",
+      istIsos: [
+        "2026-12-29T21:30:00+05:30", // Tue
+        "2026-12-30T21:30:00+05:30", // Wed
+      ],
+      durationMin: 60, // 9:30 PM – 10:30 PM IST
       level: "Knight Explorers & Intermediate",
-      badge: "Global Overlap",
+      badge: "Global Overlap · Sweden & UK",
     },
     {
-      label: "US After-School Slot",
-      utcIso: "2026-12-28T22:00:00Z", // 5:00 PM EST | 2:00 PM PST | 3:30 AM IST next day
-      durationMin: 60,
-      daysPattern: "Tue & Thu",
+      label: "US & Canada Friendly Batch",
+      istIsos: [
+        "2026-12-29T04:00:00+05:30", // Tue
+        "2026-12-31T04:00:00+05:30", // Thu
+      ],
+      durationMin: 120, // 4:00 AM – 6:00 AM IST
       level: "All Levels (1-on-1 & Group)",
       badge: "US & Canada Friendly",
     },
     {
-      label: "Weekend Global Slot",
-      utcIso: "2027-01-02T14:00:00Z", // 7:30 PM IST | 9:00 AM EST | 3:00 PM CET
-      durationMin: 60,
-      daysPattern: "Sat & Sun",
+      label: "Weekend Global Batch",
+      istIsos: [
+        "2027-01-02T20:00:00+05:30", // Sat
+        "2027-01-03T20:00:00+05:30", // Sun
+      ],
+      durationMin: 120, // 8:00 PM – 10:00 PM IST
       level: "Foundation to Tournament Prep",
       badge: "All 4 Countries",
     },
@@ -187,26 +197,56 @@
   let activeTz = "Asia/Kolkata";
   let activeTzLabel = "India (IST)";
 
-  function formatTimeRange(utcIso, durationMin, timeZone) {
-    const start = new Date(utcIso);
-    const end = new Date(start.getTime() + durationMin * 60000);
+  function formatDaysList(days) {
+    if (days.length <= 1) return days[0] || "";
+    if (days.length === 2) return `${days[0]} & ${days[1]}`;
+    return `${days.slice(0, -1).join(", ")} & ${days[days.length - 1]}`;
+  }
+
+  function getTzShortName(date, timeZone) {
+    if (timeZone === "Asia/Kolkata") return "IST";
+    const tzPartFmt = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      timeZoneName: "short",
+    });
+    const raw = (tzPartFmt.formatToParts(date).find((p) => p.type === "timeZoneName") || {}).value || "";
+    if (timeZone === "Europe/Stockholm") {
+      if (raw === "GMT+1") return "CET";
+      if (raw === "GMT+2") return "CEST";
+    }
+    return raw;
+  }
+
+  function formatSlotForZone(slot, timeZone) {
+    const firstStart = new Date(slot.istIsos[0]);
+    const firstEnd = new Date(firstStart.getTime() + slot.durationMin * 60000);
     const timeFmt = new Intl.DateTimeFormat("en-US", {
       timeZone,
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
     });
-    const tzPartFmt = new Intl.DateTimeFormat("en-US", {
+    const dayFmt = new Intl.DateTimeFormat("en-US", {
       timeZone,
-      timeZoneName: "short",
+      weekday: "short",
     });
-    const tzShort = (tzPartFmt.formatToParts(start).find((p) => p.type === "timeZoneName") || {}).value || "";
-    const weekday = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short" }).format(start);
+
+    const convertedDays = slot.istIsos.map((iso) => dayFmt.format(new Date(iso)).toUpperCase());
+    const startDay = dayFmt.format(firstStart).toUpperCase();
+    const endDay = dayFmt.format(firstEnd).toUpperCase();
+    const crossesMidnight = startDay !== endDay;
+
+    const startTimeStr = timeFmt.format(firstStart);
+    const endTimeStr = timeFmt.format(firstEnd);
+    const tzShort = getTzShortName(firstStart, timeZone);
+
     return {
-      range: `${timeFmt.format(start)} – ${timeFmt.format(end)}`,
-      shortTime: timeFmt.format(start),
+      daysLabel: formatDaysList(convertedDays),
+      range: `${startTimeStr} – ${endTimeStr}${crossesMidnight ? " (+1)" : ""}`,
+      rangePlain: `${startTimeStr} – ${endTimeStr}${crossesMidnight ? " (next day)" : ""}`,
+      shortTime: startTimeStr,
       tzShort,
-      weekday,
+      crossesMidnight,
     };
   }
 
@@ -214,26 +254,30 @@
     if (!slotsGridEl) return;
     const isIndia = activeTz === "Asia/Kolkata";
     const refTz = isIndia ? "America/New_York" : "Asia/Kolkata";
-    const refLabel = isIndia ? "EST" : "IST";
 
-    slotsGridEl.innerHTML = SAMPLE_SLOTS.map((slot) => {
-      const local = formatTimeRange(slot.utcIso, slot.durationMin, activeTz);
-      const ref = formatTimeRange(slot.utcIso, slot.durationMin, refTz);
+    slotsGridEl.innerHTML = SCHEDULE_SLOTS.map((slot) => {
+      const local = formatSlotForZone(slot, activeTz);
+      const ref = formatSlotForZone(slot, refTz);
+      const refDaysChanged = local.daysLabel !== ref.daysLabel;
+      const refDaysPrefix = refDaysChanged ? `${ref.daysLabel} ` : "";
+      const refLabel = `${local.tzShort} · Also ${refDaysPrefix}${ref.shortTime} ${ref.tzShort}`;
+      const prefillNotes = `Interested in ${local.daysLabel} at ${local.rangePlain} (${local.tzShort}) — ${slot.badge}`;
+
       return `
         <article class="slot-card">
           <div class="slot-tag-row">
-            <span class="slot-days">${slot.daysPattern}</span>
+            <span class="slot-days">${local.daysLabel}</span>
             <span class="slot-pill">${slot.badge}</span>
           </div>
           <div class="slot-time-main">${local.range}</div>
-          <div class="slot-time-ref">${local.tzShort} · Also ${ref.shortTime} ${refLabel}</div>
+          <div class="slot-time-ref">${refLabel}</div>
           <div class="slot-level">${slot.level}</div>
           <button
             type="button"
             class="btn btn-outline-dark btn-sm"
             data-open-modal="trial"
             data-prefill-tz="${mapIanaToSelectValue(activeTz)}"
-            data-prefill-notes="Interested in ${slot.daysPattern} at ${local.range} (${local.tzShort})"
+            data-prefill-notes="${prefillNotes}"
           >
             Reserve Trial Slot
           </button>
@@ -267,9 +311,9 @@
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
-      timeZoneName: "short",
     }).format(now);
-    liveClockEl.textContent = `Now: ${formatted}`;
+    const tzShort = getTzShortName(now, activeTz);
+    liveClockEl.textContent = `Now: ${formatted} ${tzShort}`;
   }
 
   tzTabs.forEach((tab) => {
