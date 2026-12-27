@@ -1,5 +1,5 @@
 /* =====================================================================
-   ChessKid64 — Interactive Logic
+   chesskids64.com — Interactive Logic
    Features:
    - Sticky nav scroll & active link tracking + mobile menu
    - Program format switcher (All / 1-on-1 / Small Group)
@@ -639,7 +639,7 @@
       errorEl.hidden = true;
 
       const lines = [
-        "Hi ChessKid64! I would like to book a Free Trial Class.",
+        "Hi chesskids64.com! I would like to book a Free Trial Class.",
         "",
         `Parent Name: ${parentName}`,
         `Student Name & Age: ${studentName}`,
@@ -654,7 +654,7 @@
       summaryEl.textContent = latestSummary;
 
       const encodedMsg = encodeURIComponent(latestSummary);
-      const encodedSubject = encodeURIComponent(`Free Trial Class Request — ${studentName} (${timezone})`);
+      const encodedSubject = encodeURIComponent(`Free Trial Class Request — ${studentName} (${timezone}) | chesskids64.com`);
 
       waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
       emailBtn.href = `mailto:${EMAIL_ADDRESS}?subject=${encodedSubject}&body=${encodedMsg}`;

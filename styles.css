@@ -1,5 +1,5 @@
 /* =====================================================================
-   ChessKid64 — Design System & Responsive Stylesheet
+   chesskids64.com — Design System & Responsive Stylesheet
    Palette: Deep Navy #0F172A | Crisp White #FFFFFF | Gold #F59E0B
    Slate Surfaces: #F8FAFC | #E2E8F0
    ===================================================================== */
@@ -2213,6 +2213,16 @@ body.modal-open .whatsapp-fab {
 
   .section {
     padding: 64px 0;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
   }
 
   .nav-actions .btn {
