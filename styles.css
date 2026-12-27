@@ -146,8 +146,7 @@ h1, h2, h3, h4 {
 .tz-tab:focus-visible,
 .toggle-btn:focus-visible,
 .faq-question:focus-visible,
-.modal-close:focus-visible,
-.board-square:focus-visible {
+.modal-close:focus-visible {
   outline: 3px solid var(--gold-400);
   outline-offset: 2px;
 }
@@ -190,17 +189,6 @@ h1, h2, h3, h4 {
   border-color: var(--navy-900);
   background: var(--slate-50);
   transform: translateY(-2px);
-}
-
-.btn-outline-light {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.24);
-}
-
-.btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .btn-whatsapp {
@@ -615,10 +603,9 @@ h1, h2, h3, h4 {
 }
 
 .float-card-bottom {
-  bottom: -28px;
+  bottom: -24px;
   right: -12px;
-  left: 28px;
-  padding: 11px 15px;
+  padding: 11px 16px;
 }
 
 .float-icon {
@@ -647,22 +634,6 @@ h1, h2, h3, h4 {
 .float-sub {
   font-size: 0.76rem;
   color: var(--slate-300);
-}
-
-.float-link {
-  margin-left: auto;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--gold-400);
-  white-space: nowrap;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(245, 158, 11, 0.12);
-  transition: background-color 0.2s ease;
-}
-
-.float-link:hover {
-  background: rgba(245, 158, 11, 0.22);
 }
 
 /* Highlights Strip */
@@ -1213,248 +1184,6 @@ h1, h2, h3, h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-}
-
-/* Interactive Puzzle Section */
-.puzzle-section {
-  background: var(--navy-900);
-  color: var(--white);
-  position: relative;
-  overflow: hidden;
-}
-
-.puzzle-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.14), transparent 55%);
-  pointer-events: none;
-}
-
-.puzzle-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 0.92fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.puzzle-copy .section-title {
-  color: var(--white);
-}
-
-.puzzle-copy .section-subtitle {
-  color: var(--slate-300);
-  margin-bottom: 28px;
-}
-
-.puzzle-card-info {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-}
-
-.puzzle-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.puzzle-badge {
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: rgba(245, 158, 11, 0.2);
-  color: var(--gold-400);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-}
-
-.puzzle-counter {
-  font-size: 0.82rem;
-  color: var(--slate-400);
-  font-weight: 600;
-}
-
-.puzzle-card-info h3 {
-  font-size: 1.32rem;
-  color: var(--white);
-  margin-bottom: 6px;
-}
-
-.puzzle-card-info > p {
-  margin: 0 0 16px;
-  color: var(--slate-300);
-  font-size: 0.95rem;
-}
-
-.puzzle-status {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--slate-200);
-  margin-bottom: 18px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.puzzle-status.solved {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(52, 211, 153, 0.48);
-  color: #6ee7b7;
-}
-
-.puzzle-status.wrong {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(248, 113, 113, 0.45);
-  color: #fca5a5;
-}
-
-.puzzle-status.hint {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(251, 191, 36, 0.45);
-  color: #fde68a;
-}
-
-.puzzle-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.puzzle-board-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.mini-board {
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  border-radius: 16px;
-  overflow: hidden;
-  border: 6px solid #1e293b;
-  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 158, 11, 0.3);
-}
-
-.board-square {
-  position: relative;
-  border: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background-color 0.14s ease;
-}
-
-.board-square.light {
-  background: #f1f5f9;
-}
-
-.board-square.dark {
-  background: #334155;
-}
-
-.board-square.selected {
-  box-shadow: inset 0 0 0 3px var(--gold-500);
-  background: #fde68a !important;
-}
-
-.board-square.hint-from {
-  box-shadow: inset 0 0 0 4px var(--gold-400);
-  background: rgba(245, 158, 11, 0.45) !important;
-}
-
-.board-square.hint-to::after {
-  content: "";
-  position: absolute;
-  width: 34%;
-  height: 34%;
-  border-radius: 50%;
-  background: rgba(245, 158, 11, 0.85);
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
-}
-
-.board-square.last-move {
-  background: rgba(245, 158, 11, 0.5) !important;
-}
-
-.board-square.solved-square {
-  background: rgba(16, 185, 129, 0.55) !important;
-}
-
-.board-square:hover:not(.selected) {
-  filter: brightness(1.06);
-}
-
-.board-coord {
-  position: absolute;
-  font-size: 9px;
-  font-weight: 700;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.board-square.light .board-coord {
-  color: #334155;
-}
-
-.board-square.dark .board-coord {
-  color: #e2e8f0;
-}
-
-.coord-rank {
-  top: 2px;
-  left: 3px;
-}
-
-.coord-file {
-  bottom: 1px;
-  right: 3px;
-}
-
-.board-piece {
-  width: 78%;
-  height: 78%;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.32));
-}
-
-.board-piece.white {
-  color: #ffffff;
-}
-
-.board-piece.white svg {
-  stroke: #0f172a;
-  stroke-width: 1.8px;
-  paint-order: stroke fill;
-}
-
-.board-piece.black {
-  color: #0f172a;
-}
-
-.board-piece.black svg {
-  stroke: rgba(255, 255, 255, 0.32);
-  stroke-width: 1.2px;
-  paint-order: stroke fill;
-}
-
-.board-caption {
-  font-size: 0.82rem;
-  color: var(--slate-400);
 }
 
 /* About Section */
@@ -2167,7 +1896,6 @@ body.modal-open .whatsapp-fab {
   }
 
   .hero-grid,
-  .puzzle-grid,
   .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
