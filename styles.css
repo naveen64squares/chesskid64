@@ -269,14 +269,15 @@ h1, h2, h3, h4 {
 
 .brand-logo {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
-  background: var(--white);
-  padding: 2px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
 }
 
 .brand-footer .brand-logo {
