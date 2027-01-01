@@ -2137,30 +2137,55 @@ body.modal-open .whatsapp-fab {
 
 @media (max-width: 640px) {
   .container {
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
 
   .section {
     padding: 64px 0;
   }
 
-  .brand {
-    font-size: 1.05rem;
+  .nav-inner {
     gap: 8px;
   }
 
-  .brand-logo {
-    width: 34px;
-    height: 34px;
+  .brand {
+    font-size: 0.98rem;
+    gap: 6px;
+    white-space: nowrap;
   }
 
-  .nav-actions .btn-nav-login {
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-actions .btn-nav-trial {
     display: none;
   }
 
-  .nav-actions .btn {
-    padding: 9px 13px;
-    font-size: 0.8rem;
+  .nav-actions .btn-nav-login {
+    display: inline-flex;
+    padding: 8px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-actions .btn-nav-login svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    flex-shrink: 0;
   }
 
   .hero-ctas {
@@ -2241,5 +2266,56 @@ body.modal-open .whatsapp-fab {
     padding: 14px;
     right: 16px;
     bottom: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .container {
+    padding-inline: 10px;
+  }
+
+  .nav-inner {
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+
+  .brand-logo {
+    width: 26px;
+    height: 26px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-actions .btn-nav-login {
+    padding: 7px 8px;
+    font-size: 0.68rem;
+    letter-spacing: -0.01em;
+    border-radius: 8px;
+  }
+
+  .nav-actions .btn-nav-login svg {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    gap: 4px;
+    border-radius: 8px;
+  }
+
+  .mobile-menu-btn.open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .mobile-menu-btn.open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
   }
 }
